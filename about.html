@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us | Patil NGO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+    <h1>About Patil NGO</h1>
+    <p>Empowering communities with compassion</p>
+</header>
+
+<section>
+    <h2>Our Story</h2>
+    <p>{{ story['content'] }}</p>
+</section>
+
+<section>
+    <h2>Core Values</h2>
+    <ul>
+        {% for v in values %}
+        <li>{{ v['value'] }}</li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section>
+    <h2>Programs</h2>
+    {% for p in programs %}
+        <h4>{{ p['name'] }}</h4>
+        <p>{{ p['description'] }}</p>
+    {% endfor %}
+</section>
+
+<section>
+    <h2>Our Team</h2>
+    <div class="team">
+        {% for m in team %}
+        <div class="card">
+            <img src="{{ m['image_url'] }}" alt="team">
+            <h4>{{ m['name'] }}</h4>
+            <p>{{ m['role'] }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Patil NGO</p>
+</footer>
+</body>
+</html>
